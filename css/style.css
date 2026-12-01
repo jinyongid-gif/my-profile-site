@@ -1,0 +1,50 @@
+/* Tailwind로 표현하기 어려운 보조 스타일 */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem; /* 떠 있는 헤더에 가려지지 않도록 */
+}
+
+/* 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 프로젝트 카드: 떠오르는 호버 효과 */
+.project-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+/* 프로젝트 카드 이미지 영역: 은은한 확대 */
+.project-media span {
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-media span {
+  transform: scale(1.08);
+}
+
+/* 모션을 줄이기를 원하는 사용자 배려 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .project-card,
+  .project-media span {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
